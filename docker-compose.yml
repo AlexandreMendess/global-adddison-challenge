@@ -1,0 +1,28 @@
+services:
+  mysqldb:
+    image: mysql:8.0
+    container_name: mysql-springboot
+    environment:
+      - MYSQL_DATABASE=db_global_addison
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+    ports:
+      - "3306:3306"
+  phpmyadmin:
+      image: phpmyadmin/phpmyadmin
+      container_name: pma-gui
+      links:
+        - mysqldb:db
+      ports:
+        - "8081:80"
+      environment:
+        - PMA_HOST=mysqldb
+        - PMA_PORT=3306
+        - PMA_ARBITRARY=1
+
+      volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
